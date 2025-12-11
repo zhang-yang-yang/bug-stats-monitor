@@ -95,18 +95,7 @@ class BugStatsSystem {
         }
     }
     
-    updateWSStatus(connected) {
-        const wsStatusElement = document.getElementById('ws-status');
-        if (wsStatusElement) {
-            if (connected) {
-                wsStatusElement.className = 'connected';
-                wsStatusElement.textContent = 'WebSocket: 已连接';
-            } else {
-                wsStatusElement.className = 'disconnected';
-                wsStatusElement.textContent = 'WebSocket: 断开连接';
-            }
-        }
-    }
+
 
     bindEvents() {
         const refreshBtn = document.getElementById('refresh-btn');

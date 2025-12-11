@@ -14,27 +14,7 @@
             padding: 0;
         }
         
-        /* WebSocket状态样式 */
-        #ws-status {
-            display: inline-block;
-            margin-left: 15px;
-            padding: 8px 15px;
-            border-radius: 20px;
-            font-size: 14px;
-            font-weight: bold;
-        }
-        
-        .ws-status.connected {
-            background-color: rgba(76, 175, 80, 0.1);
-            color: #4CAF50;
-            border: 1px solid rgba(76, 175, 80, 0.3);
-        }
-        
-        .ws-status.disconnected {
-            background-color: rgba(244, 67, 54, 0.1);
-            color: #f44336;
-            border: 1px solid rgba(244, 67, 54, 0.3);
-        }
+
         
         .auto-update-status.active {
             background-color: rgba(76, 175, 80, 0.1);
@@ -526,11 +506,8 @@
             <button id="stop-auto-update-btn" class="btn-danger">停止自动更新</button>
             <span class="tooltiptext">关闭自动定时更新</span>
         </div>
-        <div id="auto-update-status" class="auto-update-status inactive">
+        <div id="auto-update-status" class="auto-update-status">
             自动更新: 未启动
-        </div>
-        <div id="ws-status" class="ws-status disconnected">
-            WebSocket: 断开连接
         </div>
     </div>
     

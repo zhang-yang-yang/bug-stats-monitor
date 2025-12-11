@@ -3,7 +3,6 @@ const https = require('https');
 const fs = require('fs');
 const path = require('path');
 const url = require('url');
-const WebSocket = require('ws');
 
 const PORT = process.env.PORT || 8083;
 
@@ -84,49 +83,3 @@ server.listen(PORT, () => {
     console.log(`服务器运行在 http://localhost:${PORT}`);
 });
 
-// 创建WebSocket服务器
-const wss = new WebSocket.Server({ server });
-
-// 存储所有连接的客户端
-const clients = new Set();
-
-// WebSocket连接处理
-wss.on('connection', (ws) => {
-    console.log('新的WebSocket连接');
-    
-    // 添加客户端到集合
-    clients.add(ws);
-    
-    // 发送初始连接消息
-    ws.send(JSON.stringify({
-        type: 'connected',
-        message: '已连接到实时数据服务器'
-    }));
-    
-    // 处理客户端消息
-    ws.on('message', (message) => {
-        console.log('收到客户端消息:', message);
-    });
-    
-    // 处理连接关闭
-    ws.on('close', () => {
-        console.log('WebSocket连接关闭');
-        clients.delete(ws);
-    });
-    
-    // 处理错误
-    ws.on('error', (error) => {
-        console.error('WebSocket错误:', error);
-        clients.delete(ws);
-    });
-});
-
-// 导出广播函数，用于向所有客户端发送消息
-module.exports.broadcast = (data) => {
-    const message = JSON.stringify(data);
-    clients.forEach((client) => {
-        if (client.readyState === WebSocket.OPEN) {
-            client.send(message);
-        }
-    });
-};
