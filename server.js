@@ -55,7 +55,7 @@ const server = http.createServer((req, res) => {
     }
     
     // 提供静态文件
-    const filePath = req.url === '/' ? 'index.html' : req.url.substring(1);
+    const filePath = req.url === '/' ? path.join('public', 'index.html') : path.join('public', req.url.substring(1));
     const extname = path.extname(filePath);
     const contentType = {
         '.html': 'text/html',
